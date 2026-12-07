@@ -1,0 +1,28 @@
+<!doctype html><html lang="de-CH"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101512"><title>ALBISGÜTLI — Fahrprüfungssimulator</title>  <script type="module" crossorigin src="./assets/index-C_yEbJU3.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-Bp6qwgNh.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CNoW8n81.css">
+</head><body>
+<div id="app">
+ <canvas id="world"></canvas>
+ <div id="loading"><div class="loading-card"><div class="logo"><span class="cross">✚</span> ALBISGÜTLI <small>DRIVING SIMULATOR / ZH</small></div><h1>Das echte Zürich.<br>Deine nächste Prüfung.</h1><div id="load-detail">Lade kartierte Strassen und Geländedaten …</div><div class="progress"><i></i></div><small>OpenStreetMap · swisstopo</small><button id="retry" hidden>Erneut laden</button></div></div>
+ <section id="menu" class="overlay" hidden><div class="menu-card">
+ <div class="logo"><span class="cross">✚</span> ALBISGÜTLI <small>DRIVING SIMULATOR / ZH</small></div><p class="eyebrow">ZÜRICH · SCHWEIZ / KATEGORIE B</p>
+ <h1>Fahrprüfung<br>trainieren.</h1><p class="lede">Echte Strassen. Reale Steigungen. Virtueller Verkehr. Starte am Strassenverkehrsamt und fahre durch Friesenberg.</p>
+ <div class="vehicle"><span class="vehicle-icon">03</span><div><b>BMW 320i M Sport</b><small>Modelljahr 2026 · Automatik · Limousine</small></div><span class="badge">SIM</span></div>
+ <div class="modes"><button class="mode chosen" data-mode="exam"><b>Prüfungsfahrt</b><span>Fahranweisungen & Auswertung</span></button><button class="mode" data-mode="free"><b>Freies Fahren</b><span>Strecken selbst erkunden</span></button><button class="mode" data-mode="parking"><b>Parkieren</b><span>Manöver auf dem Prüfungsareal</span></button></div>
+ <label for="route-select">Übungsroute</label><select id="route-select"><option value="0">Friesenberg · Quartierverkehr</option><option value="1">Wiedikon · Hauptstrassen</option><option value="2">Brunau · Steigungen & Stadtverkehr</option></select>
+ <button id="play" class="primary">Fahrt starten <span>→</span></button><button id="help" class="secondary">Steuerung & Einstellungen</button>
+ <p class="fine">Uetlibergstrasse 301 · Trainingssimulation, keine offizielle Prüfungsroute. Gebäude und Fahrzeug sind vereinfachte 3D-Modelle.</p></div><div class="location-label"><span>47°21′N / 8°30′E</span><b>Prüfungsgebiet Zürich-Albisgütli</b><small id="map-stats"></small></div></section>
+ <div id="hud" hidden>
+ <header class="topbar"><div class="brand"><span class="cross">✚</span><div>ALBISGÜTLI<small>FAHRTRAINING / ZH</small></div></div><div class="street"><span id="street-name">Strassenverkehrsamt</span><small id="mode-name">Prüfungsfahrt</small></div><button id="pause" class="round" aria-label="Pause">II</button></header>
+ <div class="instruction" id="instruction"><div class="arrow" id="nav-arrow">↑</div><div><small id="nav-distance">START</small><b id="nav-text">Gurt anlegen und Motor starten</b><span id="nav-sub">Strassenverkehrsamt Zürich-Albisgütli</span></div></div>
+ <div class="map-box"><canvas id="map" width="300" height="300"></canvas><div class="map-footer"><span id="map-route">START · ALBISGÜTLI</span><button id="map-zoom" aria-label="Kartenzoom">±</button></div></div>
+ <div id="notice" class="notice" hidden></div>
+ <div id="mini-score" class="score">TRAINING <b id="score-value">100</b><span id="score-label">Punkte</span></div>
+ <div class="bottom-hud"><div class="speed-sign" id="limit">15</div><div class="speed"><span id="speed">0</span><small>km/h</small></div><div class="divider"></div><div class="gear"><span id="gear">P</span><small>AUTOMATIK</small></div><div class="signals"><span id="left-signal">◀</span><span id="right-signal">▶</span></div><div class="divider"></div><div class="status"><span id="belt-status">GURT AUS</span><span id="engine-status">MOTOR AUS</span></div></div>
+ <div class="desktop-hint"><kbd>W</kbd> Gas <kbd>S</kbd> Bremse <kbd>A D</kbd> Lenken <kbd>Q E</kbd> Blinker <kbd>C</kbd> Kamera <kbd>Esc</kbd> Pause</div>
+ <div class="touch"><div class="touch-steer"><button data-key="KeyA" aria-label="Links">◀</button><button data-key="KeyD" aria-label="Rechts">▶</button></div><div class="touch-actions"><button data-tap="KeyQ">←</button><button data-tap="KeyE">→</button><button data-tap="KeyB">Gurt</button><button data-tap="KeyI">Start</button><button data-tap="KeyG">Gang</button><button data-tap="KeyC">Cam</button></div><div class="touch-pedals"><button data-key="KeyS">BREMSE</button><button data-key="KeyW" class="gas">GAS</button></div></div>
+ </div>
+ <section id="dialog" class="overlay dialog" hidden><div class="dialog-card"><button class="close" id="close-dialog">×</button><p class="eyebrow" id="dialog-eyebrow">FAHRTRAINING</p><h2 id="dialog-title">Pause</h2><div id="dialog-body"></div><div id="dialog-actions"></div></div></section>
+ <footer class="attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a> · <a href="https://www.swisstopo.admin.ch/" target="_blank" rel="noopener">Gelände © swisstopo</a></footer>
+</div></body></html>

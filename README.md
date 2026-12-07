@@ -1,2 +1,3 @@
-# albisguetli
-Public playable build of the Albisgütli driving simulator.
+# Albisgütli
+
+Öffentliche, kompilierte Spielversion. Geodaten: OpenStreetMap-Mitwirkende und swisstopo; siehe data/SOURCES.md.
